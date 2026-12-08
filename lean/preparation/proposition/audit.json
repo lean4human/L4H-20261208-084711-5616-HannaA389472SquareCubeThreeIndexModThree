@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient at degree 2 of the cross-multiplied equation forces a(1)=1. Degree 4 leaves a(2) free, so the printed seed a(2)=1 matters.",
+      "clause": "integer-series-normalization",
+      "conclusion": "The three conditions single out the source series when combined with Formula (1).",
+      "definitions": "The constant coefficient is a(0). PowerSeries.coeff at m selects a(m).",
+      "dependencies": "A389472 revision 7, Formula (1), Offset (%O), integer Data and Example (%e), and Mathlib's PowerSeries coefficient maps.",
+      "hypotheses": "The source sums from index 1 and its printed series starts with x + x².",
+      "nonvacuity": "The pinned generating_equation theorem exhibits the normalized series. The generating_unique theorem identifies all series satisfying these hypotheses with it.",
+      "quantifiers": "The target tests every integer formal power series with the given normalization and equation.",
+      "scope_and_credit": "Paul D. Hanna's published expansion supplies the seeds. The later TrureTuring sequence is constructed with exactly those seeds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no analytic convergence hypothesis. The divided expression is the unique formal quotient after shifting degrees.",
+      "clause": "composition-equation",
+      "conclusion": "Formal shifting by two degrees transforms Hanna's equation into the exact Lean equality shown.",
+      "definitions": "PowerSeries.X is the formal variable and subst evaluates A at X²+X³.",
+      "dependencies": "A389472 revision 7, Formula (1), and Mathlib.RingTheory.PowerSeries.Substitution.",
+      "hypotheses": "The inner series has zero constant coefficient. Its order is 2, so a zero constant coefficient of A ensures the substituted series is divisible by X².",
+      "nonvacuity": "For coefficient m≥3, matching degree m+2 gives a triangular recurrence because floor((m+2)/2) < m.",
+      "quantifiers": "The equation is assumed of each series A tested by the target.",
+      "scope_and_credit": "Formula (1) specifies the square-cube series. A389474 and A389475 use different composition equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case is n=2, giving a(5)=6. The conjecture excludes n=1, where a(2)=1.",
+      "clause": "three-index-congruence",
+      "conclusion": "Every coefficient at an index 2 modulo 3 from degree 5 onward is a multiple of 3.",
+      "definitions": "The coefficient index is 3n−1. Divisibility by 3 in ℤ is equivalent to congruence to zero modulo 3.",
+      "dependencies": "A389472 revision 7, second conjecture in Comments, and Mathlib's Int.modEq_zero_iff_dvd.",
+      "hypotheses": "The series satisfies the four preceding hypotheses. Natural subtraction agrees with integer subtraction here since n≥2.",
+      "nonvacuity": "The equation and seeds have a unique formal solution, and the index range contains all n≥2.",
+      "quantifiers": "For all natural n strictly greater than 1, with no upper bound.",
+      "scope_and_credit": "Hanna added this claim in revision 3 on 15 October 2025, alongside the distinct a(2n−1) modulo 2 claim. The fixed TrureTuring result proves the full modulo 3 claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5544bfebf1f2f022697449ed47a65ec75373d0dca5716b99ba1377a0550bd27",
+  "repository": "lean4human/L4H-20261208-084711-5616-HannaA389472SquareCubeThreeIndexModThree",
+  "reviewer_operation": "site-review-1FlB5YEPO5-2avFeGVve3qBTQiaZbORcPM-LTIFUsek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published OEIS entry preserves both conjectural comments added by Hanna in revision 3. The manuscript and Lean target express the second one with its full natural-index range. Formula (1) cross-multiplies over integer formal series because substituting x²+x³ into a series with constant term zero gives a series divisible by x². The printed coefficients supply the otherwise free a(2), and the triangular recurrence identifies the solution uniquely. Integer divisibility by 3 is precisely the stated congruence. The later fixed proof establishes both the source identification and the full result.",
+  "source_digest": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11",
+  "target_id": "proposition"
+}

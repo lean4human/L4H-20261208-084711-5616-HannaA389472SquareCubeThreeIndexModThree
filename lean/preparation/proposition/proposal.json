@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the power series take $a(0)=0$ and fix $a(1)=a(2)=1$ from the displayed expansion.",
+      "id": "integer-series-normalization",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    PowerSeries.coeff 2 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the generating equation can be written as $x^2(A(x)+1)=A(x^2+x^3)$.",
+      "id": "composition-equation",
+      "lean_fragment": "PowerSeries.X ^ 2 * (A + 1) = A.subst (PowerSeries.X ^ 2 + PowerSeries.X ^ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every natural number $n>1$,\n$$a(3n-1)\\equiv 0\\pmod{3}.$$",
+      "id": "three-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (3 : ℤ) ∣ PowerSeries.coeff (3 * n - 1) A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3e66f83c573ff33280e49200b64417ed5973531",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the source-normalized integer series and preserves both the modulus and the strict lower bound on the natural index. The composition equation is expressed by clearing x².",
+      "credit": "Paul D. Hanna introduced the conjecture in OEIS A389472 revision 3 on 15 October 2025. Published revision 7 records the same question and the defining data. TrureTuring later proved the full assertion at commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+      "motivation": "Hanna asks whether the coefficients of the square-cube substitution series at indices 5, 8, 11 and onward are all divisible by three.",
+      "statement": "Let $a(m)$ be the term with index $m$ in OEIS A389472, and let $A(x)=\\sum_{m\\ge 1}a(m)x^m$ be its ordinary generating series. The defining equation is\n$$A(x)=\\frac{A(x^2+x^3)}{x^2}-1.$$\nIts expansion begins $A(x)=x+x^2+2x^3+3x^4+6x^5+\\cdots$. Show that for every natural number $n>1$,\n$$a(3n-1)\\equiv 0\\pmod{3}.$$",
+      "title": "Hanna’s modulo 3 conjecture for a(3n−1) in OEIS A389472"
+    },
+    "zh": {
+      "contribution": "目标采用原文归一化的整数系数级数，保留模数和自然数下标的严格下界，并将生成方程改写为乘去分母后的等式。",
+      "credit": "Paul D. Hanna 于 2025 年 10 月 15 日在 OEIS A389472 第 3 版提出此猜想。发布的第 7 版保留了猜想和数列的定义数据。TrureTuring 在固定提交 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 给出了完整证明。",
+      "motivation": "Hanna 询问由平方与立方之和的代入方程确定的级数中，下标为 5、8、11 等的系数是否都能被 3 整除。",
+      "statement": "设 $a(m)$ 为 OEIS A389472 中下标为 $m$ 的项，$A(x)=\\sum_{m\\ge 1}a(m)x^m$ 为其普通生成级数。定义方程为\n$$A(x)=\\frac{A(x^2+x^3)}{x^2}-1.$$\n其展开式开头为 $A(x)=x+x^2+2x^3+3x^4+6x^5+\\cdots$。证明对每个自然数 $n>1$，\n$$a(3n-1)\\equiv 0\\pmod{3}.$$",
+      "title": "Hanna 关于 OEIS A389472 中 a(3n−1) 的模 3 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084711-5616-HannaA389472SquareCubeThreeIndexModThree",
+  "review_scope": {
+    "boundary_cases": "At n=2, a(5)=6. The previous index in the same residue class is 2, where a(2)=1.",
+    "correspondence": {
+      "conclusion": "For each natural n>1, the degree-(3n−1) coefficient is divisible by 3 in ℤ.",
+      "correspondence": "The source says A has no constant term and displays its first two coefficients. The inner series has order two, so multiplying Hanna's formula by x² preserves its meaning. With the seeds fixed, degree m+2 determines a(m) from lower coefficients for m≥3. The modular assertion then matches the target's integer divisibility.",
+      "definitions": "A is an integer formal power series with a(m) as its degree-m coefficient, and composition uses x²+x³.",
+      "hypotheses": "The series has coefficients 0, 1 and 1 at degrees 0, 1 and 2, and satisfies x²(A+1)=A(x²+x³).",
+      "reviewer": "site-review-1FlB5YEPO5-2avFeGVve3qBTQiaZbORcPM-LTIFUsek",
+      "scope": "This is the second A389472 conjecture. The odd-index parity assertion is a distinct comment, and the four A389474 and A389475 conjectures concern other series.",
+      "source_statement": "OEIS A389472 revision 7, Comments (%C), second conjecture: “Conjecture: a(3*n-1) = 0 (mod 3) for n > 1.” Formula (1), Offset (%O), Data and Example (%e) fix the sequence."
+    },
+    "dependencies": "The target uses Mathlib power series substitution. The later proof uses the fixed coefficient recurrence, Lucas congruences and strong induction.",
+    "domains": "A ranges over ℤ[[x]]. The index n ranges over the natural numbers with n>1, which gives positive indices and ordinary subtraction.",
+    "nonvacuity": "The fixed generating_equation and generating_unique theorems prove existence and uniqueness, and the independently compiled audit proves equivalence with the fixed upstream congruence.",
+    "preparer": "site-publication-e3e66f83c573ff33280e49200b64417ed5973531",
+    "reviewer": "site-review-1FlB5YEPO5-2avFeGVve3qBTQiaZbORcPM-LTIFUsek",
+    "source_sha256": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11",
+    "target_digest": "a681744ee0797708f4cf565f0e03b93676da585749adbc0c3ba0d7b9601ae6e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A389472 revision 7 (October 17, 2025), Comments (%C), “Conjecture: a(3*n-1) = 0 (mod 3) for n > 1.” The offset is in %O, the generating equation in Formula (1), and the initial coefficients in Example (%e).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the congruence on October 15, 2025 in OEIS A389472. The TrureTuring project provides a Lean proof of the full conjecture in D5.S1.Recurrence.Parity.SquareCubeSubstitutionThreeIndexModThree.result at commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "revision": "e3e66f83c573ff33280e49200b64417ed5973531",
+    "sha256": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11"
+  },
+  "source_digest": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11",
+  "sources": {
+    "README.md": {
+      "sha256": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    PowerSeries.coeff 2 A = 1 →\n    PowerSeries.X ^ 2 * (A + 1) = A.subst (PowerSeries.X ^ 2 + PowerSeries.X ^ 3) →\n    ∀ n : ℕ, 1 < n → (3 : ℤ) ∣ PowerSeries.coeff (3 * n - 1) A\n",
+    "state": "preparing",
+    "target_digest": "a681744ee0797708f4cf565f0e03b93676da585749adbc0c3ba0d7b9601ae6e2"
+  },
+  "target_id": "proposition"
+}
