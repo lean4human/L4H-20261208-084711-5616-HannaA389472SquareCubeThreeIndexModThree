@@ -24,6 +24,30 @@
           "value": "这条同余式确定了这个由复合方程定义的级数中，从 5 次项起所有次数模 3 余 2 的系数的模 3 余数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=2, a(5)=6. The previous index in the same residue class is 2, where a(2)=1.",
+        "correspondence": {
+          "conclusion": "For each natural n>1, the degree-(3n−1) coefficient is divisible by 3 in ℤ.",
+          "correspondence": "The source says A has no constant term and displays its first two coefficients. The inner series has order two, so multiplying Hanna's formula by x² preserves its meaning. With the seeds fixed, degree m+2 determines a(m) from lower coefficients for m≥3. The modular assertion then matches the target's integer divisibility.",
+          "definitions": "A is an integer formal power series with a(m) as its degree-m coefficient, and composition uses x²+x³.",
+          "hypotheses": "The series has coefficients 0, 1 and 1 at degrees 0, 1 and 2, and satisfies x²(A+1)=A(x²+x³).",
+          "reviewer": "site-review-1FlB5YEPO5-2avFeGVve3qBTQiaZbORcPM-LTIFUsek",
+          "scope": "This is the second A389472 conjecture. The odd-index parity assertion is a distinct comment, and the four A389474 and A389475 conjectures concern other series.",
+          "source_statement": "OEIS A389472 revision 7, Comments (%C), second conjecture: “Conjecture: a(3*n-1) = 0 (mod 3) for n > 1.” Formula (1), Offset (%O), Data and Example (%e) fix the sequence."
+        },
+        "dependencies": "The target uses Mathlib power series substitution. The later proof uses the fixed coefficient recurrence, Lucas congruences and strong induction.",
+        "domains": "A ranges over ℤ[[x]]. The index n ranges over the natural numbers with n>1, which gives positive indices and ordinary subtraction.",
+        "evidence": {
+          "audit_sha256": "49487b7868669e483429c0ba5bba35bdd91c24a90f9730b318b860d6e517bfa1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5544bfebf1f2f022697449ed47a65ec75373d0dca5716b99ba1377a0550bd27"
+        },
+        "nonvacuity": "The fixed generating_equation and generating_unique theorems prove existence and uniqueness, and the independently compiled audit proves equivalence with the fixed upstream congruence.",
+        "preparer": "site-publication-e3e66f83c573ff33280e49200b64417ed5973531",
+        "reviewer": "site-review-1FlB5YEPO5-2avFeGVve3qBTQiaZbORcPM-LTIFUsek",
+        "source_sha256": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11",
+        "target_digest": "a681744ee0797708f4cf565f0e03b93676da585749adbc0c3ba0d7b9601ae6e2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e3e66f83c573ff33280e49200b64417ed5973531",
         "sha256": "e99ef2d6b073a8c8019ef92ea0d4f16f3e3b13426bfbc66408920150cc215b11"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a681744ee0797708f4cf565f0e03b93676da585749adbc0c3ba0d7b9601ae6e2"
     }
   }
